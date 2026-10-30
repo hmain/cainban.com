@@ -3,75 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cainban - CLI Kanban for Devs</title>
-    <meta name="description" content="Command-line kanban board with AI integration. Manage tasks through CLI, TUI, or let AI assistants handle it via MCP.">
+    <title>Cainban — One board. Many agents.</title>
+    <meta name="description" content="CLI-first kanban board for agent swarms. Multiple AI agents claim, move, and link tasks on one board at once via MCP — without overwriting each other.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="header">
-        <div class="container">
-            <div class="nav">
-                <div class="logo">
-                    <h1>Cainban</h1>
-                </div>
-                <div class="nav-links">
-                    <a href="https://github.com/hmain/cainban" target="_blank" class="github-link">GitHub</a>
-                </div>
-            </div>
-        </div>
-    </header>
-
     <main>
         <section class="hero">
             <div class="container">
+                <span class="doodle doodle-1" aria-hidden="true"></span>
+                <span class="doodle doodle-2" aria-hidden="true"></span>
+                <span class="doodle doodle-3" aria-hidden="true"></span>
                 <div class="hero-content">
+                    <p class="hero-eyebrow">Cainban</p>
                     <h1 class="hero-title">
-                        CLI Kanban <br>
-                        <span class="gradient-text">for Developers</span>
+                        One board.<br>
+                        <span class="gradient-text">Many agents.</span>
                     </h1>
                     <p class="hero-subtitle">
-                        Command-line kanban board that works how you work. Use CLI commands, interactive TUI, or let AI assistants manage your tasks via MCP protocol.
+                        A CLI-first kanban board built for agent swarms. Multiple AI agents claim, move, and link tasks on the same board at once — over the MCP protocol — without overwriting each other's work.
                     </p>
+                    <div class="hero-actions">
+                        <a href="#setup" class="btn btn-primary btn-large">Get Started →</a>
+                        <a href="https://github.com/hmain/cainban-core" target="_blank" class="btn btn-secondary btn-large">View on GitHub</a>
+                    </div>
                 </div>
                 <div class="hero-demo">
-                    <div class="terminal">
-                        <div class="terminal-header">
-                            <div class="terminal-controls">
-                                <span class="control close"></span>
-                                <span class="control minimize"></span>
-                                <span class="control maximize"></span>
+                    <div class="crt">
+                        <div class="crt-screen">
+                            <div class="terminal">
+                                <div class="terminal-header">
+                                    <div class="terminal-controls">
+                                        <span class="control close"></span>
+                                        <span class="control minimize"></span>
+                                        <span class="control maximize"></span>
+                                    </div>
+                                    <span class="terminal-title">two agents · one board</span>
+                                </div>
+                                <div class="terminal-content" id="terminal" aria-label="Demo: two agents working on one Cainban board"></div>
                             </div>
-                            <span class="terminal-title">Terminal</span>
+                            <div class="crt-scanlines" aria-hidden="true"></div>
                         </div>
-                        <div class="terminal-content">
-                            <div class="terminal-line">
-                                <span class="prompt">$</span> cainban add "Fix auth bug" --priority high
+                        <div class="crt-stand" aria-hidden="true"></div>
+                        <div class="crt-base" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tui-demo-section">
+            <div class="container">
+                <div class="tui-content">
+                    <h2 class="section-title">A real board in your terminal</h2>
+                    <p class="section-description">Run <code class="inline-code">cainban tui</code> for a full-screen kanban board. Navigate with <kbd>h/l</kbd> and <kbd>j/k</kbd>, hit <kbd>enter</kbd> to move a task to the next column — no mouse, no context switch.</p>
+                </div>
+                <div class="hero-demo">
+                    <div class="crt crt-amber">
+                        <div class="crt-screen">
+                            <div class="terminal">
+                                <div class="terminal-header">
+                                    <div class="terminal-controls">
+                                        <span class="control close"></span>
+                                        <span class="control minimize"></span>
+                                        <span class="control maximize"></span>
+                                    </div>
+                                    <span class="terminal-title">cainban tui</span>
+                                </div>
+                                <div class="tui-screen" id="tui-board" aria-label="Demo: the Cainban interactive terminal board"></div>
                             </div>
-                            <div class="terminal-line output">
-                                ✅ Created task #12 [high] - Fix auth bug
-                            </div>
-                            <div class="terminal-line">
-                                <span class="prompt">$</span> cainban move "auth bug" doing
-                            </div>
-                            <div class="terminal-line output">
-                                ✅ Moved task #12 to doing
-                            </div>
-                            <div class="terminal-line">
-                                <span class="prompt">$</span> # Or let AI handle it via MCP
-                            </div>
-                            <div class="terminal-line output">
-                                <strong>AI:</strong> "Create tasks for user auth system"<br>
-                                ✅ Created task #13 [critical] - Login/Register UI<br>
-                                ✅ Created task #14 [high] - JWT Token Management<br>
-                                ✅ Linked dependencies automatically
-                            </div>
-                            <div class="terminal-line">
-                                <span class="prompt cursor">$</span>
-                            </div>
+                            <div class="crt-scanlines" aria-hidden="true"></div>
                         </div>
+                        <div class="crt-stand" aria-hidden="true"></div>
+                        <div class="crt-base" aria-hidden="true"></div>
                     </div>
                 </div>
             </div>
@@ -80,7 +86,8 @@
         <section class="tui-features">
             <div class="container">
                 <div class="tui-content">
-                    <h2 class="section-title">Three Ways to Work</h2>
+                    <h2 class="section-title">Built for agents working together</h2>
+                    <p class="section-description">Give every agent — and yourself — the same board. Cainban keeps task state consistent across concurrent writers, so parallel work never clobbers.</p>
                     
                     <div class="feature-grid">
                         <div class="feature-card">
@@ -100,8 +107,8 @@
                         </div>
 
                         <div class="feature-card">
-                            <h3>🤖 AI Integration</h3>
-                            <p>Let AI assistants manage your board via MCP protocol. Works with Amazon Q CLI, Claude Desktop, and more.</p>
+                            <h3>🤖 Agent swarms via MCP</h3>
+                            <p>Point many AI agents at one board over MCP. They claim, move, and link tasks in parallel — shared state keeps everyone in sync.</p>
                             <div class="feature-demo">
                                 <code>~/.aws/amazonq/mcp.json: {"cainban": {"command": "cainban", "args": ["mcp"]}}</code>
                             </div>
@@ -111,7 +118,7 @@
             </div>
         </section>
 
-        <section class="setup">
+        <section class="setup" id="setup">
             <div class="container">
                 <div class="setup-content">
                     <h2 class="section-title">Get Started</h2>
@@ -119,7 +126,7 @@
                         <div class="setup-step">
                             <h3>1. Install</h3>
                             <div class="code-block">
-                                <code>git clone https://github.com/hmain/cainban.git && cd cainban && ./install.sh</code>
+                                <code>git clone https://github.com/hmain/cainban-core.git && cd cainban-core && ./install.sh</code>
                                 <button class="copy-btn" onclick="copyCode(this)">Copy</button>
                             </div>
                         </div>
@@ -147,10 +154,10 @@
         <section class="cta">
             <div class="container">
                 <div class="cta-content">
-                    <h2>Ready to Organize Your Dev Work?</h2>
-                    <p>CLI-first kanban that doesn't get in your way.</p>
+                    <h2>Ready to put your agents to work?</h2>
+                    <p>One shared board. Many agents. Zero overwrites.</p>
                     <div class="cta-actions">
-                        <a href="https://github.com/hmain/cainban" target="_blank" class="btn btn-primary btn-large">
+                        <a href="https://github.com/hmain/cainban-core" target="_blank" class="btn btn-primary btn-large">
                             Get Started
                         </a>
                     </div>
@@ -163,11 +170,11 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-left">
-                    <p>&copy; 2024 Cainban. Open source.</p>
+                    <p>&copy; 2026 Cainban. Open source.</p>
                 </div>
                 <div class="footer-right">
-                    <a href="https://github.com/hmain/cainban" target="_blank">GitHub</a>
-                    <a href="https://github.com/hmain/cainban/issues" target="_blank">Issues</a>
+                    <a href="https://github.com/hmain/cainban-core" target="_blank">GitHub</a>
+                    <a href="https://github.com/hmain/cainban-core/issues" target="_blank">Issues</a>
                 </div>
             </div>
         </div>

@@ -1,6 +1,8 @@
 # Cainban.com - Official Website
 
-The official landing page for Cainban, a command-line kanban board with Claude AI integration.
+The official landing page for Cainban, a command-line kanban board with AI integration via the MCP protocol (Amazon Q CLI, Claude Desktop, and more).
+
+The Cainban CLI itself lives at [github.com/hmain/cainban-core](https://github.com/hmain/cainban-core).
 
 ## 🌟 Features
 
