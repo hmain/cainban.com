@@ -1,0 +1,44 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run tests
+        # TAP output feeds the zero-tests check below. pipefail keeps a test
+        # failure from being hidden by tee.
+        shell: bash
+        run: node --test --test-reporter=tap | tee test-results.tap
+
+      - name: Fail when no test passed
+        run: python3 scripts/ci/test_integrity.py ran node-tap test-results.tap
+
+      - name: Check the helper index
+        run: python3 scripts/ci/helper_index.py check
+
+      - name: Fetch the base branch for the test ratchet
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+
+      - name: Test ratchet against the base branch
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 scripts/ci/test_integrity.py ratchet --base "origin/${BASE_REF}"
