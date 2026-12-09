@@ -1,0 +1,4 @@
+{
+  "js": { "roots": ["tests"] },
+  "waivers": ".github/test-waivers.json"
+}
